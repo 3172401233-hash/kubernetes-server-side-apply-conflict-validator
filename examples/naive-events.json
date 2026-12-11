@@ -1,0 +1,215 @@
+{
+  "format": "ssa-conflict-naive-trace/1",
+  "events": [
+    {
+      "seq": 2,
+      "time": "2026-12-11T20:02:55.662884Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-a",
+      "request_id": "",
+      "expected_rv": null,
+      "rv": 1,
+      "image": "nginx:1.20"
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-11T20:02:55.662916Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-b",
+      "request_id": "",
+      "expected_rv": null,
+      "rv": 2,
+      "image": "nginx:2.0"
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-11T20:02:55.662937Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-a",
+      "request_id": "",
+      "expected_rv": null,
+      "rv": 3,
+      "image": "nginx:3.0"
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-11T20:02:55.662955Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-b",
+      "request_id": "",
+      "expected_rv": null,
+      "rv": 4,
+      "image": "nginx:4.0"
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-11T20:02:55.662972Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-a",
+      "request_id": "",
+      "expected_rv": null,
+      "rv": 5,
+      "image": "nginx:5.0"
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-11T20:02:55.662988Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-b",
+      "request_id": "",
+      "expected_rv": null,
+      "rv": 6,
+      "image": "nginx:6.0"
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-11T20:02:55.663004Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "controller-a",
+      "request_id": "",
+      "expected_rv": 1,
+      "rv": 7,
+      "image": "nginx:1.20"
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-11T20:02:55.663015Z",
+      "type": "naive-unapply",
+      "key": "default/widget-demo",
+      "manager": "controller-a"
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-11T20:02:55.663035Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "managed-fields-replay",
+      "request_id": "replay-after-unapply",
+      "expected_rv": null,
+      "rv": 8,
+      "image": "nginx:1.20"
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-11T20:02:55.663045Z",
+      "type": "naive-delete",
+      "key": "default/widget-demo",
+      "retained_managed_snapshot": true
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-11T20:02:55.663060Z",
+      "type": "naive-apply",
+      "key": "default/widget-demo",
+      "manager": "managed-fields-replay",
+      "request_id": "replay-after-delete",
+      "expected_rv": null,
+      "rv": 1,
+      "image": "nginx:1.20"
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-11T20:02:55.663067Z",
+      "type": "naive-restart",
+      "key": "default/widget-demo",
+      "unowned": [
+        "default/widget-demo/spec.containers[name=web].image has no owner after restart"
+      ]
+    },
+    {
+      "code": "ALTERNATING_LIST_OVERWRITE",
+      "path": "spec.containers[name=web].image",
+      "from_value": "nginx:1.20",
+      "to_value": "nginx:2.0",
+      "manager": "controller-b",
+      "seq": 3
+    },
+    {
+      "code": "ALTERNATING_LIST_OVERWRITE",
+      "path": "spec.containers[name=web].image",
+      "from_value": "nginx:2.0",
+      "to_value": "nginx:3.0",
+      "manager": "controller-a",
+      "seq": 5
+    },
+    {
+      "code": "ALTERNATING_LIST_OVERWRITE",
+      "path": "spec.containers[name=web].image",
+      "from_value": "nginx:3.0",
+      "to_value": "nginx:4.0",
+      "manager": "controller-b",
+      "seq": 7
+    },
+    {
+      "code": "ALTERNATING_LIST_OVERWRITE",
+      "path": "spec.containers[name=web].image",
+      "from_value": "nginx:4.0",
+      "to_value": "nginx:5.0",
+      "manager": "controller-a",
+      "seq": 9
+    },
+    {
+      "code": "ALTERNATING_LIST_OVERWRITE",
+      "path": "spec.containers[name=web].image",
+      "from_value": "nginx:5.0",
+      "to_value": "nginx:6.0",
+      "manager": "controller-b",
+      "seq": 11
+    },
+    {
+      "code": "ALTERNATING_LIST_OVERWRITE",
+      "path": "spec.containers[name=web].image",
+      "from_value": "nginx:6.0",
+      "to_value": "nginx:1.20",
+      "manager": "controller-a",
+      "seq": 13
+    },
+    {
+      "code": "STALE_APPLY_ROLLBACK",
+      "path": "spec.containers[name=web].image",
+      "expected_rv": 1,
+      "current_rv": 7,
+      "value": "nginx:1.20",
+      "seq": 13
+    },
+    {
+      "code": "UNAPPLY_LEFT_REPLAYABLE_MANAGED_STATE",
+      "key": "default/widget-demo",
+      "manager": "controller-a",
+      "seq": 15
+    },
+    {
+      "code": "MANAGED_FIELDS_RESURRECTED",
+      "key": "default/widget-demo",
+      "reason": "after-unapply",
+      "manager": "managed-fields-replay",
+      "path": "spec.containers",
+      "seq": 17
+    },
+    {
+      "code": "DELETE_RETAINED_MANAGED_FIELDS",
+      "key": "default/widget-demo",
+      "seq": 18
+    },
+    {
+      "code": "MANAGED_FIELDS_RESURRECTED",
+      "key": "default/widget-demo",
+      "reason": "after-delete",
+      "manager": "managed-fields-replay",
+      "path": "spec.containers",
+      "seq": 20
+    },
+    {
+      "code": "UNOWNED_FIELD_AFTER_RESTART",
+      "key": "default/widget-demo",
+      "seq": 20
+    }
+  ]
+}

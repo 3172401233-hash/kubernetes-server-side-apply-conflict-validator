@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kubernetes-server-side-apply-conflict-validator"
+version = "1.0.0"
+description = "Deterministic validator for exclusive SSA ownership, conflict fencing, unapply and bounded state."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["ssa_conflict_validator*"]
+
+[tool.unittest]
+start = "tests"
+pattern = "test_*.py"
